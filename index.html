@@ -676,7 +676,7 @@ memories.forEach(memory => {
   const card = document.createElement("div");
   card.className = "memory-card";
   const img = document.createElement("img");
-  img.src = "images/" + memory.file;
+  img.src = memory.file;
   img.alt = memory.title;
   img.loading = "lazy";
 
@@ -885,7 +885,7 @@ function renderPuzzle() {
     const row = Math.floor(piece / puzzleSize);
     const col = piece % puzzleSize;
 
-    tile.style.backgroundImage = `url("images/${memory.file}")`;
+    tile.style.backgroundImage = `url("${memory.file}")`;
     tile.style.backgroundSize = `${puzzleSize * 100}% ${puzzleSize * 100}%`;
     tile.style.backgroundPosition =
       `${puzzleSize === 1 ? 0 : (col / (puzzleSize - 1)) * 100}% ${puzzleSize === 1 ? 0 : (row / (puzzleSize - 1)) * 100}%`;
@@ -939,7 +939,7 @@ function checkPuzzleSolved() {
       const memory = memories[puzzleMemoryIndex];
       document.getElementById("puzzlePlay").style.display = "none";
       document.getElementById("memoryReveal").classList.add("show");
-      document.getElementById("revealedPhoto").src = "images/" + memory.file;
+      document.getElementById("revealedPhoto").src = memory.file;
       document.getElementById("revealedTitle").textContent = memory.title;
       document.getElementById("revealedCaption").textContent = memory.caption;
 

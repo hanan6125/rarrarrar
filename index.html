@@ -1,0 +1,1147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Place Called Us ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #f5dce5;
+  --pink-dark: #e9bdce;
+  --blue: #d8eaf5;
+  --blue-dark: #b9d4e8;
+  --cream: #fff7eb;
+  --text: #655761;
+  --white: #fffdfb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: var(--cream);
+}
+
+button { font-family: inherit; cursor: pointer; }
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+
+button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--blue-dark);
+  outline-offset: 3px;
+}
+
+.hero {
+  min-height: 90vh;
+  padding: 60px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(145deg, #f5dce5, #fff7eb 55%, #d8eaf5);
+}
+
+.hero-content { max-width: 650px; }
+
+.eyebrow {
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 9vw, 78px);
+  line-height: 1.1;
+  margin: 20px 0;
+  color: #876777;
+}
+
+.hero p {
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.main-btn, .small-btn {
+  border: none;
+  border-radius: 30px;
+  padding: 13px 24px;
+  background: #d99eb7;
+  color: white;
+  font-weight: 600;
+  margin-top: 20px;
+  transition: .2s;
+}
+
+.main-btn:hover, .small-btn:hover {
+  transform: translateY(-3px);
+  background: #c987a5;
+}
+
+section { padding: 75px 20px; }
+
+.section-title {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-title h2 {
+  font-size: clamp(32px, 5vw, 45px);
+  margin: 8px 0;
+}
+
+.section-title p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.contents {
+  background: var(--white);
+}
+
+.feature-grid {
+  max-width: 950px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+}
+
+.feature {
+  background: #f9eaf0;
+  padding: 30px 20px;
+  border-radius: 22px;
+  text-align: center;
+  border: 1px solid #f1dce5;
+}
+
+.feature:nth-child(2) { background: #eaf3fa; }
+.feature:nth-child(3) { background: #f8f0e4; }
+
+.feature .emoji { font-size: 35px; }
+
+.feature h3 { font-size: 23px; }
+
+.feature p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.feature button {
+  border: none;
+  background: white;
+  color: var(--text);
+  border-radius: 25px;
+  padding: 10px 18px;
+  font-weight: 600;
+}
+
+.memories { background: #fff7eb; }
+
+.memory-grid {
+  max-width: 1050px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+.memory-card {
+  background: white;
+  padding: 12px 12px 20px;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px #8a667018;
+  transform: rotate(-1deg);
+}
+
+.memory-card:nth-child(even) { transform: rotate(1deg); }
+
+.memory-card img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.memory-card h3 {
+  font-size: 20px;
+  margin: 15px 5px 7px;
+}
+
+.memory-card p {
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0 5px;
+}
+
+.letter-area {
+  background: #eaf3fa;
+  text-align: center;
+}
+
+.letter-paper {
+  max-width: 650px;
+  margin: auto;
+  background: #fffdf9;
+  border-radius: 8px;
+  padding: 35px;
+  text-align: left;
+  line-height: 1.9;
+  box-shadow: 0 8px 30px #6e879018;
+}
+
+.letter-paper h2 {
+  text-align: center;
+  font-size: 30px;
+}
+
+.letter-paper p { font-size: 14px; }
+
+.signature {
+  text-align: right;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  margin-top: 30px;
+}
+
+.games { background: #f9eaf0; }
+
+.game-menu {
+  max-width: 850px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.game-card {
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  text-align: center;
+}
+
+.game-card .emoji { font-size: 34px; }
+
+.game-card h3 { font-size: 22px; }
+
+.game-card p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.game-card button {
+  border: none;
+  border-radius: 25px;
+  padding: 10px 20px;
+  color: white;
+  background: #d99eb7;
+}
+
+.game-panel {
+  display: none;
+  max-width: 700px;
+  margin: 35px auto 0;
+  padding: 25px;
+  background: white;
+  border-radius: 22px;
+  text-align: center;
+}
+
+.game-panel.active { display: block; }
+
+.game-panel h3 { font-size: 28px; }
+
+.game-panel p { line-height: 1.7; }
+
+.back-btn {
+  border: none;
+  background: transparent;
+  color: #a66e89;
+  text-decoration: underline;
+  margin-bottom: 15px;
+}
+
+.choice-list {
+  display: grid;
+  gap: 10px;
+  margin: 20px auto;
+  max-width: 470px;
+}
+
+.choice-btn {
+  padding: 13px;
+  border: 1px solid #efd8e2;
+  background: #fff9fb;
+  color: var(--text);
+  border-radius: 12px;
+  text-align: left;
+}
+
+.choice-btn:hover, .choice-btn.selected {
+  background: #f5dce5;
+  border-color: #d99eb7;
+}
+
+.result {
+  font-weight: 600;
+  margin-top: 20px;
+  color: #a66e89;
+}
+
+.puzzle-options {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.puzzle-options button, .secondary-btn {
+  border: 1px solid #e9bdce;
+  background: #fff8fb;
+  padding: 10px 17px;
+  border-radius: 20px;
+  color: var(--text);
+}
+
+.puzzle-options button.selected {
+  background: #e9bdce;
+}
+
+.puzzle-board {
+  width: min(100%, 440px);
+  aspect-ratio: 1;
+  margin: 20px auto;
+  display: grid;
+  gap: 3px;
+  background: #e9bdce;
+  padding: 4px;
+  border-radius: 10px;
+  touch-action: manipulation;
+}
+
+.puzzle-tile {
+  min-width: 0;
+  min-height: 0;
+  border: 2px solid #fff8fb;
+  border-radius: 3px;
+  background-repeat: no-repeat;
+  cursor: grab;
+  position: relative;
+}
+
+.puzzle-tile.selected {
+  outline: 4px solid #b9d4e8;
+  z-index: 2;
+}
+
+.puzzle-tile:active { cursor: grabbing; }
+
+.puzzle-hint {
+  font-size: 12px;
+  color: #99818d;
+}
+
+.memory-reveal {
+  display: none;
+  margin-top: 20px;
+}
+
+.memory-reveal.show { display: block; }
+
+.memory-reveal img {
+  width: min(100%, 350px);
+  border-radius: 10px;
+}
+
+.this-or-that {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  max-width: 500px;
+  margin: 20px auto;
+}
+
+.this-or-that button {
+  border: 1px solid #efd8e2;
+  background: #fff8fb;
+  padding: 17px 10px;
+  border-radius: 14px;
+  color: var(--text);
+}
+
+.word-bank, .answer-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.word-btn {
+  background: #eaf3fa;
+  color: var(--text);
+  border: 1px solid #cbdfea;
+  padding: 10px 14px;
+  border-radius: 12px;
+}
+
+.answer-bank {
+  min-height: 65px;
+  background: #fff8fb;
+  border: 1px dashed #d99eb7;
+  border-radius: 14px;
+  padding: 12px;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 15px;
+  background: #d8eaf5;
+  font-size: 13px;
+}
+
+@media(max-width: 500px) {
+  section { padding: 55px 15px; }
+  .letter-paper { padding: 23px; }
+  .this-or-that { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">a little something for you ♡</div>
+    <h1>A Little Place<br>Called Us</h1>
+    <p>A tiny corner of the universe, made especially for you.</p>
+    <button class="main-btn" onclick="document.getElementById('contents').scrollIntoView({behavior:'smooth'})">
+      Open your little surprise ♡
+    </button>
+  </div>
+</header>
+
+<section class="contents" id="contents">
+  <div class="section-title">
+    <div class="eyebrow">made with love</div>
+    <h2>welcome to your little world</h2>
+    <p>Three little things, all made for you.</p>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature">
+      <div class="emoji">📷</div>
+      <h3>Our Little Memories</h3>
+      <p>A collection of moments I never want to forget.</p>
+      <button onclick="goTo('memories')">Open memories ♡</button>
+    </div>
+
+    <div class="feature">
+      <div class="emoji">💌</div>
+      <h3>Letters for You</h3>
+      <p>Some words I want you to keep.</p>
+      <button onclick="goTo('letter')">Read my letter ♡</button>
+    </div>
+
+    <div class="feature">
+      <div class="emoji">🎀</div>
+      <h3>Let's Play!</h3>
+      <p>A few little games made just for us.</p>
+      <button onclick="goTo('games')">Play with me ♡</button>
+    </div>
+  </div>
+</section>
+
+<section class="memories" id="memories">
+  <div class="section-title">
+    <div class="eyebrow">little pieces of us</div>
+    <h2>little memories of us ♡</h2>
+    <p>Every picture holds a story, and every story means something to me.</p>
+  </div>
+
+  <div class="memory-grid" id="memoryGrid"></div>
+</section>
+
+<section class="letter-area" id="letter">
+  <div class="section-title">
+    <div class="eyebrow">a letter for my favorite person</div>
+    <h2>Letters for You ♡</h2>
+    <p>For you, whenever you need a little reminder.</p>
+  </div>
+
+  <div class="letter-paper">
+    <h2>to my sweetest boy,</h2>
+
+    <p>Thank you for all of your efforts. Thank you for staying by my side through everything, for making me laugh, and for making things so much easier.</p>
+
+    <p>Thank you for always trying to make me feel loved in all the ways you know how. Your existence alone makes the world so beautiful. So thank you for existing in the same lifetime as mine. The bonus part is that you're my boy.</p>
+
+    <p>I'm always here to remind you of how special you are and that you are always loved.</p>
+
+    <p>I want this letter to be your reminder that you are not alone, and you never will be, because I'm always here to be your companion.</p>
+
+    <div class="signature">
+      with all my love, ♡
+    </div>
+  </div>
+</section>
+
+<section class="games" id="games">
+  <div class="section-title">
+    <div class="eyebrow">a little time for fun</div>
+    <h2>Let's Play! ♡</h2>
+    <p>Ready? Let's see how well you know us.</p>
+  </div>
+
+  <div class="game-menu" id="gameMenu">
+    <div class="game-card">
+      <div class="emoji">💗</div>
+      <h3>How Well Do You Know Me?</h3>
+      <p>Let's see how much you remember about me.</p>
+      <button onclick="startQuiz()">Play game</button>
+    </div>
+
+    <div class="game-card">
+      <div class="emoji">🧩</div>
+      <h3>Guess the Memory</h3>
+      <p>Put our pictures back together, one piece at a time.</p>
+      <button onclick="startPuzzle()">Play game</button>
+    </div>
+
+    <div class="game-card">
+      <div class="emoji">🎀</div>
+      <h3>This or That</h3>
+      <p>Choose between two little things.</p>
+      <button onclick="startThisOrThat()">Play game</button>
+    </div>
+
+    <div class="game-card">
+      <div class="emoji">💌</div>
+      <h3>Love Letter Scramble</h3>
+      <p>Arrange the words to reveal a sweet message.</p>
+      <button onclick="startScramble()">Play game</button>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="game-panel" id="quizPanel">
+    <button class="back-btn" onclick="backToGames()">← Back to games</button>
+    <h3>How Well Do You Know Me? ♡</h3>
+    <p id="quizProgress"></p>
+    <h3 id="quizQuestion"></h3>
+    <div class="choice-list" id="quizChoices"></div>
+    <button class="main-btn" id="quizNext" onclick="nextQuiz()" disabled>Next question</button>
+    <p class="result" id="quizResult"></p>
+  </div>
+
+  <!-- JIGSAW -->
+  <div class="game-panel" id="puzzlePanel">
+    <button class="back-btn" onclick="backToGames()">← Back to games</button>
+    <h3>Guess the Memory 🧩</h3>
+    <p id="puzzleProgress">Choose your difficulty!</p>
+
+    <div class="puzzle-options">
+      <button onclick="setDifficulty(2,this)" class="selected">Easy · 4 pieces</button>
+      <button onclick="setDifficulty(3,this)">Medium · 9 pieces</button>
+      <button onclick="setDifficulty(4,this)">Hard · 16 pieces</button>
+    </div>
+
+    <div id="puzzleIntro">
+      <p>Choose a difficulty, then solve our little memory.</p>
+      <button class="main-btn" onclick="newPuzzle()">Start puzzle ♡</button>
+    </div>
+
+    <div id="puzzlePlay" style="display:none">
+      <div class="puzzle-board" id="puzzleBoard"></div>
+      <p class="puzzle-hint">Tap one piece, then another to swap them. You can also drag pieces!</p>
+      <button class="secondary-btn" onclick="newPuzzle()">Shuffle again</button>
+    </div>
+
+    <div class="memory-reveal" id="memoryReveal">
+      <h3>We did it! ♡</h3>
+      <img id="revealedPhoto" src="" alt="Our memory">
+      <h3 id="revealedTitle"></h3>
+      <p id="revealedCaption"></p>
+      <button class="main-btn" onclick="newPuzzle()">Next memory ♡</button>
+    </div>
+  </div>
+
+  <!-- THIS OR THAT -->
+  <div class="game-panel" id="thisPanel">
+    <button class="back-btn" onclick="backToGames()">← Back to games</button>
+    <h3>This or That? ♡</h3>
+    <p id="thisProgress"></p>
+    <h3 id="thisQuestion"></h3>
+    <div class="this-or-that" id="thisChoices"></div>
+    <p class="result" id="thisResult"></p>
+    <button class="main-btn" id="thisNext" onclick="nextThis()" style="display:none">Next question</button>
+  </div>
+
+  <!-- WORD SCRAMBLE -->
+  <div class="game-panel" id="scramblePanel">
+    <button class="back-btn" onclick="backToGames()">← Back to games</button>
+    <h3>Love Letter Scramble 💌</h3>
+    <p id="scrambleProgress"></p>
+    <h3>Put the words in the right order!</h3>
+    <div class="answer-bank" id="answerBank">
+      <span class="puzzle-hint">Your sentence will appear here.</span>
+    </div>
+    <p class="puzzle-hint">Tap the words below to arrange them. Tap a chosen word to remove it.</p>
+    <div class="word-bank" id="wordBank"></div>
+    <button class="secondary-btn" onclick="resetScramble()">Reset words</button>
+    <button class="main-btn" onclick="checkScramble()">Check answer ♡</button>
+    <p class="result" id="scrambleResult"></p>
+    <button class="main-btn" id="scrambleNext" onclick="nextScramble()" style="display:none">Next sentence</button>
+  </div>
+</section>
+
+<footer>
+  made with love, just for you ♡
+  <br><br>
+  A little place called us.
+</footer>
+
+<script>
+const memories = [
+  {
+    file: "image1.jpg",
+    title: "just a friend, apparently ♡",
+    caption: "you walked me home that day, and little did we know how things would turn out. funny how we started as just friends."
+  },
+  {
+    file: "image2.jpg",
+    title: "bato-bato-pick!",
+    caption: "we played bato-bato-pick, and you were being your usual makulit self."
+  },
+  {
+    file: "image3.jpg",
+    title: "our little karenderya date ♡",
+    caption: "our first karenderya date and your first day as my manliligaw."
+  },
+  {
+    file: "image4.jpg",
+    title: "our first plaza date ♡",
+    caption: "first plaza together! kahit yung mga langgam natamisan sa atin."
+  },
+  {
+    file: "image5.jpg",
+    title: "our first Jabi date ♡",
+    caption: "first Jabi date! saksi ang Jollibee sa love story natin."
+  },
+  {
+    file: "image6.jpg",
+    title: "where the colors meet ♡",
+    caption: "where the colors meet me and you. our first fun run, hindi ko ramdam yung pagod kasi i have you."
+  },
+  {
+    file: "image7.jpg",
+    title: "our little ice cream stop ♡",
+    caption: "Alfa Mart became my favorite stopover kasi every time na hinahatid mo ako, bumibili tayo ng ice cream. It became my favorite routine."
+  },
+  {
+    file: "image8.jpg",
+    title: "early mornings with you ♡",
+    caption: "Mga panahong maaga ka pang pumapasok. Magkasama nating hinarap ang init ng flag ceremony."
+  },
+  {
+    file: "image9.jpg",
+    title: "our little shadow ♡",
+    caption: "Ang cute nito kasi humanap pa tayo ng spot where we could perfectly capture our shadows."
+  },
+  {
+    file: "imag10.jpg",
+    title: "my cute little baby ♡",
+    caption: "Finally pumayag ka na itali ko yung hair mo and put some hair clips on you."
+  },
+  {
+    file: "image11.jpg",
+    title: "your favorite pang-asar picture ♡",
+    caption: "Gamit na gamit mo yung picture na 'to pang-asar sa akin, pero I find it cute, and it became memorable too."
+  }
+];
+
+const memoryGrid = document.getElementById("memoryGrid");
+
+memories.forEach(memory => {
+  const card = document.createElement("div");
+  card.className = "memory-card";
+  const img = document.createElement("img");
+  img.src = "images/" + memory.file;
+  img.alt = memory.title;
+  img.loading = "lazy";
+
+  const title = document.createElement("h3");
+  title.textContent = memory.title;
+
+  const caption = document.createElement("p");
+  caption.textContent = memory.caption;
+
+  card.append(img, title, caption);
+  memoryGrid.appendChild(card);
+});
+
+function goTo(id) {
+  document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+const panels = ["quizPanel", "puzzlePanel", "thisPanel", "scramblePanel"];
+
+function showPanel(id) {
+  document.getElementById("gameMenu").style.display = "none";
+  panels.forEach(panel => {
+    document.getElementById(panel).classList.remove("active");
+  });
+  document.getElementById(id).classList.add("active");
+}
+
+function backToGames() {
+  panels.forEach(panel => {
+    document.getElementById(panel).classList.remove("active");
+  });
+  document.getElementById("gameMenu").style.display = "grid";
+}
+
+/* QUIZ */
+
+const quizQuestions = [
+  {
+    q: "What are my favorite opening words when I'm about to tell you something?",
+    a: ["Babi, alam mo ba?", "May chika ako!", "Guess what happened today?", "Can I tell you something?"],
+    correct: 0
+  },
+  {
+    q: "Where do we usually stop to buy ice cream?",
+    a: ["7-Eleven", "Alfa Mart", "Sari-sari store", "Jollibee"],
+    correct: 1
+  },
+  {
+    q: "What's my favorite emoji?",
+    a: ["🐸", "🦖", "🐻", "🐣"],
+    correct: 1
+  },
+  {
+    q: "What call sign do I love the most?",
+    a: ["Baby", "Love", "Mahal", "Babi"],
+    correct: 2
+  },
+  {
+    q: "How many floors do we want our future house to have?",
+    a: ["One floor", "Two floors", "Three floors", "Four floors"],
+    correct: 2
+  },
+  {
+    q: "What's one thing I always want you to remember?",
+    a: ["You're my favorite person to annoy.", "I love you so much.", "You're always making me laugh.", "You're stuck with me forever."],
+    correct: 1
+  }
+];
+
+let quizIndex = 0;
+let quizScore = 0;
+let quizSelected = null;
+
+function startQuiz() {
+  showPanel("quizPanel");
+  quizIndex = 0;
+  quizScore = 0;
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const item = quizQuestions[quizIndex];
+  quizSelected = null;
+
+  document.getElementById("quizProgress").textContent =
+    `Question ${quizIndex + 1} of ${quizQuestions.length}`;
+
+  document.getElementById("quizQuestion").textContent = item.q;
+  document.getElementById("quizResult").textContent = "";
+  document.getElementById("quizNext").disabled = true;
+  document.getElementById("quizNext").textContent =
+    quizIndex === quizQuestions.length - 1 ? "See my score ♡" : "Next question";
+
+  const choices = document.getElementById("quizChoices");
+  choices.innerHTML = "";
+
+  item.a.forEach((answer, index) => {
+    const button = document.createElement("button");
+    button.className = "choice-btn";
+    button.textContent = answer;
+    button.onclick = () => {
+      quizSelected = index;
+      choices.querySelectorAll("button").forEach(b => b.classList.remove("selected"));
+      button.classList.add("selected");
+      document.getElementById("quizNext").disabled = false;
+    };
+    choices.appendChild(button);
+  });
+}
+
+function nextQuiz() {
+  if (quizSelected === null) return;
+
+  if (quizSelected === quizQuestions[quizIndex].correct) quizScore++;
+
+  quizIndex++;
+
+  if (quizIndex < quizQuestions.length) {
+    renderQuiz();
+  } else {
+    document.getElementById("quizProgress").textContent = "Your final score ♡";
+    document.getElementById("quizQuestion").textContent =
+      `${quizScore} out of ${quizQuestions.length}`;
+    document.getElementById("quizChoices").innerHTML = "";
+    document.getElementById("quizNext").textContent = "Play again";
+    document.getElementById("quizNext").disabled = false;
+    document.getElementById("quizNext").onclick = startQuiz;
+
+    let message = quizScore === 6
+      ? "You know me so well! I love you! ♡"
+      : quizScore >= 4
+      ? "Not bad! You know me pretty well. ♡"
+      : "Looks like we need more little conversations! ♡";
+
+    document.getElementById("quizResult").textContent = message;
+  }
+}
+
+/* JIGSAW PUZZLE */
+
+let puzzleSize = 2;
+let puzzleMemoryIndex = 0;
+let puzzleTiles = [];
+let selectedTile = null;
+let draggedTile = null;
+
+function startPuzzle() {
+  showPanel("puzzlePanel");
+  document.getElementById("puzzleIntro").style.display = "block";
+  document.getElementById("puzzlePlay").style.display = "none";
+  document.getElementById("memoryReveal").classList.remove("show");
+  puzzleMemoryIndex = 0;
+}
+
+function setDifficulty(size, button) {
+  puzzleSize = size;
+  document.querySelectorAll(".puzzle-options button").forEach(b => b.classList.remove("selected"));
+  button.classList.add("selected");
+}
+
+function newPuzzle() {
+  document.getElementById("puzzleIntro").style.display = "none";
+  document.getElementById("puzzlePlay").style.display = "block";
+  document.getElementById("memoryReveal").classList.remove("show");
+
+  const memory = memories[puzzleMemoryIndex];
+  const total = puzzleSize * puzzleSize;
+
+  puzzleTiles = Array.from({length:total}, (_, i) => i);
+
+  // Shuffle the puzzle pieces.
+  for (let i = puzzleTiles.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [puzzleTiles[i], puzzleTiles[j]] = [puzzleTiles[j], puzzleTiles[i]];
+  }
+
+  // Make sure the puzzle isn't already solved.
+  if (puzzleTiles.every((value, index) => value === index)) {
+    [puzzleTiles[0], puzzleTiles[1]] = [puzzleTiles[1], puzzleTiles[0]];
+  }
+
+  selectedTile = null;
+
+  document.getElementById("puzzleProgress").textContent =
+    `Memory ${puzzleMemoryIndex + 1} of ${memories.length} · ${total} pieces`;
+
+  renderPuzzle();
+}
+
+function renderPuzzle() {
+  const board = document.getElementById("puzzleBoard");
+  const memory = memories[puzzleMemoryIndex];
+  const total = puzzleSize * puzzleSize;
+
+  board.innerHTML = "";
+  board.style.gridTemplateColumns = `repeat(${puzzleSize}, 1fr)`;
+  board.style.gridTemplateRows = `repeat(${puzzleSize}, 1fr)`;
+
+  puzzleTiles.forEach((piece, slot) => {
+    const tile = document.createElement("button");
+    tile.className = "puzzle-tile";
+    tile.type = "button";
+    tile.draggable = true;
+    tile.setAttribute("aria-label", "Puzzle piece");
+
+    const row = Math.floor(piece / puzzleSize);
+    const col = piece % puzzleSize;
+
+    tile.style.backgroundImage = `url("images/${memory.file}")`;
+    tile.style.backgroundSize = `${puzzleSize * 100}% ${puzzleSize * 100}%`;
+    tile.style.backgroundPosition =
+      `${puzzleSize === 1 ? 0 : (col / (puzzleSize - 1)) * 100}% ${puzzleSize === 1 ? 0 : (row / (puzzleSize - 1)) * 100}%`;
+
+    tile.addEventListener("click", () => selectPuzzleTile(slot));
+
+    tile.addEventListener("dragstart", event => {
+      draggedTile = slot;
+      event.dataTransfer.setData("text/plain", String(slot));
+    });
+
+    tile.addEventListener("dragover", event => event.preventDefault());
+
+    tile.addEventListener("drop", event => {
+      event.preventDefault();
+      const from = draggedTile;
+      if (from !== null && from !== slot) swapPuzzleTiles(from, slot);
+      draggedTile = null;
+    });
+
+    if (selectedTile === slot) tile.classList.add("selected");
+
+    board.appendChild(tile);
+  });
+}
+
+function selectPuzzleTile(slot) {
+  if (selectedTile === null) {
+    selectedTile = slot;
+  } else if (selectedTile === slot) {
+    selectedTile = null;
+  } else {
+    swapPuzzleTiles(selectedTile, slot);
+    selectedTile = null;
+  }
+  renderPuzzle();
+}
+
+function swapPuzzleTiles(a, b) {
+  [puzzleTiles[a], puzzleTiles[b]] = [puzzleTiles[b], puzzleTiles[a]];
+  selectedTile = null;
+  renderPuzzle();
+  checkPuzzleSolved();
+}
+
+function checkPuzzleSolved() {
+  const solved = puzzleTiles.every((piece, index) => piece === index);
+
+  if (solved) {
+    setTimeout(() => {
+      const memory = memories[puzzleMemoryIndex];
+      document.getElementById("puzzlePlay").style.display = "none";
+      document.getElementById("memoryReveal").classList.add("show");
+      document.getElementById("revealedPhoto").src = "images/" + memory.file;
+      document.getElementById("revealedTitle").textContent = memory.title;
+      document.getElementById("revealedCaption").textContent = memory.caption;
+
+      const nextButton = document.querySelector("#memoryReveal button");
+      if (puzzleMemoryIndex === memories.length - 1) {
+        nextButton.textContent = "Play again ♡";
+      } else {
+        nextButton.textContent = "Next memory ♡";
+      }
+    }, 250);
+  }
+}
+
+document.querySelector("#memoryReveal button").addEventListener("click", () => {
+  puzzleMemoryIndex = (puzzleMemoryIndex + 1) % memories.length;
+  newPuzzle();
+});
+
+/* THIS OR THAT */
+
+const thisQuestions = [
+  ["🍦 Alfa Mart ice cream", "🍔 Jabi date"],
+  ["🌅 Early morning walks", "🌇 Afternoon dates"],
+  ["🎡 Plaza dates", "🏃 Fun run together"],
+  ["💌 Sweet letters", "🎁 Surprise gifts"],
+  ["📸 Taking pictures", "🎥 Recording little moments"],
+  ["🐻 Matching accessories", "👕 Matching outfits"],
+  ["🏡 Staying in together", "🚶 Little adventures"],
+  ["💬 Long conversations", "😂 Endless teasing"],
+  ["🌧️ Rainy-day dates", "☀️ Sunny-day dates"],
+  ["🥰 Being sweet", "🤣 Being makulit"]
+];
+
+let thisIndex = 0;
+let thisAnswers = [];
+
+function startThisOrThat() {
+  showPanel("thisPanel");
+  thisIndex = 0;
+  thisAnswers = [];
+  renderThis();
+}
+
+function renderThis() {
+  document.getElementById("thisProgress").textContent =
+    `Question ${thisIndex + 1} of ${thisQuestions.length}`;
+  document.getElementById("thisQuestion").textContent =
+    "Which one would you choose?";
+
+  document.getElementById("thisResult").textContent = "";
+  document.getElementById("thisNext").style.display = "none";
+
+  const choices = document.getElementById("thisChoices");
+  choices.innerHTML = "";
+
+  thisQuestions[thisIndex].forEach((answer, index) => {
+    const button = document.createElement("button");
+    button.textContent = answer;
+    button.onclick = () => {
+      thisAnswers[thisIndex] = answer;
+      choices.querySelectorAll("button").forEach(b => b.classList.remove("selected"));
+      button.classList.add("selected");
+      document.getElementById("thisResult").textContent = "Aww, noted! ♡";
+      document.getElementById("thisNext").style.display = "inline-block";
+      document.getElementById("thisNext").textContent =
+        thisIndex === thisQuestions.length - 1 ? "See your choices ♡" : "Next question";
+    };
+    choices.appendChild(button);
+  });
+}
+
+function nextThis() {
+  thisIndex++;
+
+  if (thisIndex < thisQuestions.length) {
+    renderThis();
+  } else {
+    document.getElementById("thisProgress").textContent = "Your choices ♡";
+    document.getElementById("thisQuestion").textContent = "These are your answers!";
+    document.getElementById("thisChoices").innerHTML =
+      thisAnswers.map((answer, i) => `<p>${i + 1}. ${answer}</p>`).join("");
+    document.getElementById("thisResult").textContent = "Every little choice is a memory, too. ♡";
+    document.getElementById("thisNext").textContent = "Play again";
+    document.getElementById("thisNext").onclick = startThisOrThat;
+  }
+}
+
+/* LOVE LETTER SCRAMBLE */
+
+const scrambleSentences = [
+  "I love you so much",
+  "You make my world beautiful",
+  "I am always here for you",
+  "You are always loved",
+  "You will never be alone"
+];
+
+let scrambleIndex = 0;
+let availableWords = [];
+let chosenWords = [];
+
+function startScramble() {
+  showPanel("scramblePanel");
+  scrambleIndex = 0;
+  renderScramble();
+}
+
+function shuffleArray(array) {
+  const result = [...array];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+
+function renderScramble() {
+  document.getElementById("scrambleProgress").textContent =
+    `Sentence ${scrambleIndex + 1} of ${scrambleSentences.length}`;
+
+  document.getElementById("scrambleResult").textContent = "";
+  document.getElementById("scrambleNext").style.display = "none";
+
+  availableWords = shuffleArray(scrambleSentences[scrambleIndex].split(" "));
+  chosenWords = [];
+  drawWords();
+}
+
+function drawWords() {
+  const answerBank = document.getElementById("answerBank");
+  const wordBank = document.getElementById("wordBank");
+
+  answerBank.innerHTML = "";
+  wordBank.innerHTML = "";
+
+  if (chosenWords.length === 0) {
+    answerBank.innerHTML = '<span class="puzzle-hint">Your sentence will appear here.</span>';
+  }
+
+  chosenWords.forEach((word, index) => {
+    const button = document.createElement("button");
+    button.className = "word-btn";
+    button.textContent = word;
+    button.onclick = () => {
+      availableWords.push(word);
+      chosenWords.splice(index, 1);
+      drawWords();
+    };
+    answerBank.appendChild(button);
+  });
+
+  availableWords.forEach((word, index) => {
+    const button = document.createElement("button");
+    button.className = "word-btn";
+    button.textContent = word;
+    button.onclick = () => {
+      chosenWords.push(word);
+      availableWords.splice(index, 1);
+      drawWords();
+    };
+    wordBank.appendChild(button);
+  });
+}
+
+function resetScramble() {
+  availableWords = shuffleArray(scrambleSentences[scrambleIndex].split(" "));
+  chosenWords = [];
+  document.getElementById("scrambleResult").textContent = "";
+  drawWords();
+}
+
+function checkScramble() {
+  const answer = chosenWords.join(" ");
+  const correct = scrambleSentences[scrambleIndex];
+
+  if (answer.toLowerCase() === correct.toLowerCase()) {
+    document.getElementById("scrambleResult").textContent =
+      "You got it! That's a sweet message. ♡";
+    document.getElementById("scrambleNext").style.display = "inline-block";
+    document.getElementById("scrambleNext").textContent =
+      scrambleIndex === scrambleSentences.length - 1 ? "Reveal the letter ♡" : "Next sentence";
+  } else {
+    document.getElementById("scrambleResult").textContent =
+      "Not quite! Try arranging the words again. ♡";
+  }
+}
+
+function nextScramble() {
+  scrambleIndex++;
+
+  if (scrambleIndex < scrambleSentences.length) {
+    renderScramble();
+  } else {
+    document.getElementById("scrambleProgress").textContent = "A little message for you";
+    document.getElementById("scrambleResult").textContent =
+      "I love you so much. You make my world beautiful. I am always here for you. You are always loved, and you will never be alone. ♡";
+    document.getElementById("answerBank").innerHTML = "";
+    document.getElementById("wordBank").innerHTML = "";
+    document.getElementById("scrambleNext").style.display = "none";
+  }
+}
+</script>
+
+</body>
+</html>
